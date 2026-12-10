@@ -1,0 +1,32 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f6f7f9; color: #1d2430; }
+header { display: flex; flex-wrap: wrap; gap: 1.5rem; padding: 1rem 1.5rem; background: #12443a; color: #fff; }
+nav { display: flex; gap: 1rem; }
+nav a { color: #cfe5df; text-decoration: none; }
+nav a.active { color: #fff; font-weight: 600; }
+main { max-width: 1100px; margin: 0 auto; padding: 1.5rem; }
+input, select, button, .button { font: inherit; padding: 0.45rem 0.7rem; border: 1px solid #c4cad3; border-radius: 6px; }
+button, .button { background: #12443a; color: #fff; border-color: #12443a; cursor: pointer; text-decoration: none; }
+button:disabled { opacity: 0.6; cursor: default; }
+button.danger { background: #fff; color: #a32020; border-color: #a32020; }
+.title-row { display: flex; justify-content: space-between; align-items: center; }
+.filters { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem; }
+.stack { display: flex; flex-direction: column; gap: 0.9rem; max-width: 420px; }
+.stack label { display: flex; flex-direction: column; gap: 0.3rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; }
+.card { display: flex; flex-direction: column; background: #fff; border-radius: 8px; padding: 0.9rem; border-top: 4px solid #8a93a3; }
+.card strong { font-size: 2rem; }
+.card.return_now { border-color: #d9480f; }
+.card.upcoming { border-color: #e8a600; }
+.card.window_missed, .card.expired { border-color: #a32020; }
+.card.safe { border-color: #2b8a3e; }
+.table-wrap { overflow-x: auto; background: #fff; border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 0.6rem 0.7rem; border-bottom: 1px solid #e6e9ee; white-space: nowrap; }
+.actions { display: flex; gap: 0.5rem; align-items: center; }
+.badge { padding: 0.15rem 0.5rem; border-radius: 999px; font-size: 0.85rem; background: #e9ecef; }
+.badge.return_now { background: #ffe3d3; }
+.badge.upcoming { background: #fff0bf; }
+.badge.window_missed, .badge.expired { background: #ffd6d6; }
+.badge.safe { background: #d3f2da; }
+.error { color: #a32020; }
