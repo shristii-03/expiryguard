@@ -1,10 +1,18 @@
+
 // Business rules only, with no database code, so they are easy to test
 import { addDays, daysBetween, todayDateOnly } from "../utils/dates.js";
 
 export const RETURN_NOW_DAYS = 15;
 export const UPCOMING_DAYS = 45;
 
-export const STATUSES = ["return_now", "upcoming", "window_missed", "expired", "safe", "returned"];
+export const STATUSES = [
+  "return_now",
+  "upcoming",
+  "window_missed",
+  "expired",
+  "safe",
+  "returned",
+];
 
 // The first matching rule wins
 function pickStatus(batch, daysToExpiry, daysLeftToReturn) {
@@ -30,7 +38,9 @@ export function describeBatch(batch, returnWindowDays, today = todayDateOnly()) 
 }
 
 export function summarize(describedBatches) {
-  const summary = Object.fromEntries(STATUSES.map((status) => [status, { count: 0, value: 0 }]));
+  const summary = Object.fromEntries(
+    STATUSES.map((status) => [status, { count: 0, value: 0 }])
+  );
 
   for (const batch of describedBatches) {
     const bucket = summary[batch.currentStatus];

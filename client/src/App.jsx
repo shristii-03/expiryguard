@@ -1,11 +1,30 @@
-// Temporary version to check the connection with the server
-import { api } from "./api/client.js";
-import { useFetch } from "./hooks/useFetch.js";
+import { NavLink, Route, Routes } from "react-router-dom";
+import Dashboard from "./pages/Dashboard.jsx";
+import Batches from "./pages/Batches.jsx";
+import BatchForm from "./pages/BatchForm.jsx";
+import Distributors from "./pages/Distributors.jsx";
 
 export default function App() {
-  const { data, error, loading } = useFetch(api.getDashboard);
-
-  if (loading) return <p>Loading...</p>;
-  if (error) return <p>{error}</p>;
-  return <h1>Batches to return now: {data.summary.return_now.count}</h1>;
+  return (
+    <>
+      <header>
+        <strong>ExpiryGuard</strong>
+        <nav>
+          <NavLink to="/" end>Dashboard</NavLink>
+          <NavLink to="/batches">Batches</NavLink>
+          <NavLink to="/distributors">Distributors</NavLink>
+        </nav>
+      </header>
+      <main>
+        <Routes>
+          <Route path="/" element={<Dashboard />} />
+          <Route path="/batches" element={<Batches />} />
+          <Route path="/batches/new" element={<BatchForm />} />
+          <Route path="/batches/:id/edit" element={<BatchForm />} />
+          <Route path="/distributors" element={<Distributors />} />
+          <Route path="*" element={<p>Page not found.</p>} />
+        </Routes>
+      </main>
+    </>
+  );
 }
