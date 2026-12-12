@@ -14,24 +14,22 @@ A pharmacy buys stock from distributors, and each distributor accepts returns on
 
 **Dashboard:** count and rupee value for each status, and the batches to return now.
 
-![Dashboard](docs/dashboard.png)
+C:\Users\LENOVO\expiryguard\server\Dashboard.png
 
 **Batches:** search, status filter, and the Return units, Edit and Delete actions.
 
-![Batches](docs/batches.png)
+C:\Users\LENOVO\expiryguard\server\Batches.png
 
 **Partial return:** after returning part of a batch, the Qty left column shows the units still in the shop (for example `25 of 40`) and the value drops to match.
 
-![Batches after a partial return](docs/partial-return.png)
+"C:\Users\LENOVO\OneDrive\Pictures\Screenshots\Screenshot 2026-12-13 024600.png"
 
 **Add batch:** validated form, with the distributor chosen from a list.
 
-![Add batch](docs/add-batch.png)
+"C:\Users\LENOVO\OneDrive\Pictures\Screenshots\Screenshot 2026-12-13 024637.png"
 
 **Distributors:** each distributor has its own return window in days.
-
-![Distributors](docs/distributors.png)
-
+C:\Users\LENOVO\expiryguard\server\Distributers.png
 ## Features
 
 - Add, edit and delete **distributors**, each with a return window (days before expiry)
