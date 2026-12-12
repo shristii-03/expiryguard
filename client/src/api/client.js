@@ -26,7 +26,8 @@ export const api = {
   getBatch: (id) => request(`/batches/${id}`),
   createBatch: (body) => request("/batches", { method: "POST", body }),
   updateBatch: (id, body) => request(`/batches/${id}`, { method: "PUT", body }),
-  returnBatch: (id) => request(`/batches/${id}/return`, { method: "PATCH" }),
+  returnBatch: (id, quantity) =>
+    request(`/batches/${id}/return`, { method: "PATCH", body: { quantity } }),
   deleteBatch: (id) => request(`/batches/${id}`, { method: "DELETE" }),
   getDistributors: () => request("/distributors"),
   createDistributor: (body) => request("/distributors", { method: "POST", body }),

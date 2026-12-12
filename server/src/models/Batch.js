@@ -36,6 +36,12 @@ const batchSchema = new mongoose.Schema(
       required: [true, "Unit cost is required"],
       min: [0, "Unit cost cannot be negative"],
     },
+    // How many units have been sent back so far (partial returns are allowed)
+    returnedQuantity: {
+      type: Number,
+      default: 0,
+      min: [0, "Returned quantity cannot be negative"],
+    },
     // "Expired" or "Return now" are not stored: they change as days pass
     status: {
       type: String,

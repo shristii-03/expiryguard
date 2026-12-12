@@ -53,3 +53,17 @@ test("summary counts batches and adds up their value", () => {
   assert.deepEqual(summarize(described).return_now, { count: 2, value: 100 });
   assert.deepEqual(summarize(described).safe, { count: 0, value: 0 });
 });
+
+test("partly returned stock only counts the units still in the shop", () => {
+  const batch = batchWith(10, { quantity: 10, unitCost: 5, returnedQuantity: 4 });
+  const result = describeBatch(batch, WINDOW, today);
+  assert.equal(result.remainingQuantity, 6);
+  assert.equal(result.value, 30);
+  assert.equal(result.currentStatus, "return_now");
+});
+
+test("a batch with no returnedQuantity field behaves as before", () => {
+  const result = describeBatch(batchWith(10), WINDOW, today);
+  assert.equal(result.remainingQuantity, 10);
+  assert.equal(result.value, 50);
+});

@@ -1,4 +1,3 @@
-
 // Business rules only, with no database code, so they are easy to test
 import { addDays, daysBetween, todayDateOnly } from "../utils/dates.js";
 
@@ -29,10 +28,14 @@ export function describeBatch(batch, returnWindowDays, today = todayDateOnly()) 
   const daysLeftToReturn = daysBetween(today, lastReturnDate);
   const daysToExpiry = daysBetween(today, batch.expiryDate);
 
+  // Only the units still in the shop are at risk
+  const remainingQuantity = batch.quantity - (batch.returnedQuantity || 0);
+
   return {
     lastReturnDate,
     daysLeftToReturn,
-    value: Math.round(batch.quantity * batch.unitCost * 100) / 100,
+    remainingQuantity,
+    value: Math.round(remainingQuantity * batch.unitCost * 100) / 100,
     currentStatus: pickStatus(batch, daysToExpiry, daysLeftToReturn),
   };
 }

@@ -14,8 +14,9 @@ export default function Batches() {
   const load = useCallback(() => api.getBatches({ search, status }), [search, status]);
   const { data, error, loading, reload } = useFetch(load);
 
+  // Pass a question to ask for confirmation first, or null to skip it
   async function runAction(question, action) {
-    if (!window.confirm(question)) return;
+    if (question && !window.confirm(question)) return;
     setActionError("");
     try {
       await action();
@@ -23,6 +24,15 @@ export default function Batches() {
       setActionError(e.message);
     }
     reload();
+  }
+
+  function handleReturn(batch) {
+    const answer = window.prompt(
+      `How many units of ${batch.medicineName} (${batch.batchNumber}) are you returning? (1 to ${batch.remainingQuantity})`,
+      batch.remainingQuantity
+    );
+    if (answer === null) return; // cancelled
+    runAction(null, () => api.returnBatch(batch._id, Number(answer)));
   }
 
   return (
@@ -53,11 +63,7 @@ export default function Batches() {
       {data?.length > 0 && (
         <BatchTable
           batches={data}
-          onReturn={(batch) =>
-            runAction(`Mark ${batch.medicineName} (${batch.batchNumber}) as returned?`, () =>
-              api.returnBatch(batch._id)
-            )
-          }
+          onReturn={handleReturn}
           onDelete={(batch) =>
             runAction(`Delete ${batch.medicineName} (${batch.batchNumber})?`, () =>
               api.deleteBatch(batch._id)

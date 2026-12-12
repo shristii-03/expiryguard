@@ -23,7 +23,7 @@ export default function Dashboard() {
           <div key={status} className={`card ${status}`}>
             <span>{STATUS_LABELS[status]}</span>
             <strong>{count}</strong>
-            <span>{formatMoney(value)}</span>
+            {status !== "returned" && <span>{formatMoney(value)}</span>}
           </div>
         ))}
       </div>

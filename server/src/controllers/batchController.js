@@ -72,7 +72,12 @@ export async function updateBatch(req, res) {
     throw httpError(409, "A returned batch cannot be edited");
   }
 
-  batch.set(await readBatchInput(req.body));
+  const input = await readBatchInput(req.body);
+  if (Number(input.quantity) < batch.returnedQuantity) {
+    throw httpError(400, `Quantity cannot be less than the ${batch.returnedQuantity} units already returned`);
+  }
+
+  batch.set(input);
   await batch.save();
   await batch.populate("distributor");
   res.json(toBatchView(batch));
@@ -80,7 +85,7 @@ export async function updateBatch(req, res) {
 
 export async function returnBatch(req, res) {
   const batch = await findOrFail(req.params.id);
-  const { currentStatus } = toBatchView(batch);
+  const { currentStatus, remainingQuantity } = toBatchView(batch);
 
   if (currentStatus === "returned") {
     throw httpError(409, "This batch has already been returned");
@@ -89,8 +94,17 @@ export async function returnBatch(req, res) {
     throw httpError(409, "The return window for this batch has closed");
   }
 
-  batch.status = "returned";
-  batch.returnedAt = new Date();
+  // No quantity in the request means "return everything that is left"
+  const quantity = req.body?.quantity === undefined ? remainingQuantity : req.body.quantity;
+  if (!Number.isInteger(quantity) || quantity < 1 || quantity > remainingQuantity) {
+    throw httpError(400, `Quantity must be a whole number from 1 to ${remainingQuantity}`);
+  }
+
+  batch.returnedQuantity += quantity;
+  if (batch.returnedQuantity === batch.quantity) {
+    batch.status = "returned";
+    batch.returnedAt = new Date();
+  }
   await batch.save();
   res.json(toBatchView(batch));
 }

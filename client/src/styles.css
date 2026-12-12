@@ -24,6 +24,7 @@ button.danger { background: #fff; color: #a32020; border-color: #a32020; }
 table { width: 100%; border-collapse: collapse; }
 th, td { text-align: left; padding: 0.6rem 0.7rem; border-bottom: 1px solid #e6e9ee; white-space: nowrap; }
 .actions { display: flex; gap: 0.5rem; align-items: center; }
+.actions a { color: #12443a; font-weight: 600; }
 .badge { padding: 0.15rem 0.5rem; border-radius: 999px; font-size: 0.85rem; background: #e9ecef; }
 .badge.return_now { background: #ffe3d3; }
 .badge.upcoming { background: #fff0bf; }

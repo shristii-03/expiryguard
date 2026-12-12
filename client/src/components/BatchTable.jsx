@@ -15,7 +15,7 @@ export default function BatchTable({ batches, onReturn, onDelete }) {
             <th>Distributor</th>
             <th>Expiry</th>
             <th>Return by</th>
-            <th>Qty</th>
+            <th>Qty left</th>
             <th>Value</th>
             <th>Status</th>
             {showActions && <th>Actions</th>}
@@ -31,7 +31,7 @@ export default function BatchTable({ batches, onReturn, onDelete }) {
                 <td>{batch.distributor.name}</td>
                 <td>{formatDate(batch.expiryDate)}</td>
                 <td>{formatDate(batch.lastReturnDate)}</td>
-                <td>{batch.quantity}</td>
+                <td>{batch.remainingQuantity} of {batch.quantity}</td>
                 <td>{formatMoney(batch.value)}</td>
                 <td>
                   <span className={`badge ${batch.currentStatus}`}>
@@ -40,7 +40,7 @@ export default function BatchTable({ batches, onReturn, onDelete }) {
                 </td>
                 {showActions && (
                   <td className="actions">
-                    {canReturn && <button onClick={() => onReturn(batch)}>Mark returned</button>}
+                    {canReturn && <button onClick={() => onReturn(batch)}>Return units</button>}
                     {batch.status !== "returned" && (
                       <Link to={`/batches/${batch._id}/edit`}>Edit</Link>
                     )}
